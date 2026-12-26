@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {mkdtempSync,rmSync,readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {trace} from '../trace.mjs';
+test('history search rejects score rollback, keeps new tests and supplies a clean patch',t=>{
+ const temp=mkdtempSync(join(tmpdir(),'lantern-'));
+ t.after(()=>rmSync(temp,{force:true,recursive:true}));
+ const cwd=join(temp,'repo'),out=join(temp,'proof');
+ execFileSync(process.execPath,['example/create.mjs',cwd]);
+ const report=trace(cwd,out);
+ assert.deepEqual(report.attempts.map(a=>a.passed),[4,7]);
+ assert.equal(report.before.passed,5);
+ assert.equal(execFileSync('git',['status','--porcelain'],{cwd,encoding:'utf8'}),'');
+ execFileSync('git',['apply',join(out,'repair.patch')],{cwd});
+ assert.match(readFileSync(join(cwd,'route.mjs'),'utf8'),/streak \* 2/);
+ execFileSync(process.execPath,['--test'],{cwd});
+});

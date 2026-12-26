@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1027">
+<link rel="icon" href="data:,"><title>Ghost of Projects Past</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+<section id="village" aria-label="Your winter village">
+<canvas id="world" aria-hidden="true"></canvas>
+<header><span class="stamp"><svg viewBox="0 0 18 18" width="23" aria-hidden="true"><path fill="currentColor" d="M5 2h8v2h2v3h1v10h-3v-2h-3v2H8v-2H5v2H2V7h1V4h2z"/><path fill="#121530" d="M6 7h2v3H6zm5 0h2v3h-2z"/></svg><span id="mode">Sample village</span></span>
+<div class="right"><span id="count"></span><button class="minor" id="reset">↺ Reset</button></div></header>
+<div class="hero">
+
+<h1>Ghost of <em>Projects Past</em></h1>
+<p id="tagline">Every developer has a graveyard of unfinished dreams.</p></div>
+<nav id="graves" aria-label="Select a project"></nav>
+</section>
+<section id="letter" aria-label="Project details">
+<article>
+<div class="meta"><span id="page"></span><span id="history"></span></div>
+<h2 id="title">Opening the archive…</h2>
+<p id="note"></p>
+<div id="origin"></div>
+<div id="buttons"><button id="revive" class="primary">✦　Bring back to life</button><button id="compare" class="primary" hidden>Play before & after</button><button id="review" hidden>Inspect patch</button></div>
+<p id="error" role="alert"></p>
+</article>
+<aside>
+<div class="top"><span id="previewLabel">Boundary replay</span><div id="tabs"><button id="old" aria-pressed="true">Before</button><button id="new" aria-pressed="false" disabled>After</button></div></div>
+<canvas id="game" width="420" height="116" aria-hidden="true"></canvas>
+<div class="caption"><span id="outcome" aria-live="polite"></span><button id="play" class="minor">↻  Replay</button></div>
+</aside>
+</section>
+<section class="extra"><div><div class="eyebrow">Workshop notes / Git history</div><h2>Lantern Run</h2><p>A speeding sleigh skips entire doorways. Can we restore the old route check and keep the new streak bonus?</p></div><button id="openLantern">Read case notes →</button></section>
+<footer><span id="foot">Sample histories · Local verification</span><span>Hack-mas / 2026</span></footer>
+</main>
+<dialog id="inspect"><form method="dialog"><button aria-label="Close" class="close">×</button></form>
+<div class="eyebrow">Repair log</div><h2 id="inspectTitle"></h2><p id="proof"></p><div class="fine" id="provider"></div>
+<ol id="steps"></ol><strong>Same inputs · before → after</strong><pre id="cases"></pre><pre id="diff"></pre>
+<label for="draft">Draft pull request</label><textarea id="draft" rows="5"></textarea>
+<div class="actions"><a class="primary" id="download" download>Download patch ↓</a><button id="save">Save draft ↓</button></div>
+<p class="fine">Your edits stay in this window until you save the draft. Nothing is pushed to GitHub.</p>
+</dialog>
+<dialog id="resetBox"><h2>Put the village to sleep?</h2><p>This clears the local repair history. Download any patches you want to keep first.</p><form method="dialog" class="actions"><button>Cancel</button><button id="confirm" class="primary" value="yes">Reset village</button></form></dialog>
+<dialog id="lantern"><form method="dialog"><button class="close" aria-label="Close">×</button></form><div class="eyebrow">Recorded Sprite run · Git history</div><h2>Lantern Run</h2><p id="commit"></p><div id="scores"></div><p>Rolling back scoring broke another test. Restoring the path between frames caught both missed deliveries and kept the streak bonus.</p><div id="trail" class="fine"></div><pre id="lanternDiff"></pre><button id="saveTrace" class="primary">Download patch ↓</button><p class="fine">Saved results from a separate teaching repository. The history search runs without a model.</p></dialog>
+<script type="module" src="/history.js"></script>
+<script type="module" src="/app.js"></script>
+</body></html>

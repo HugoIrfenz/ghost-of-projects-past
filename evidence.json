@@ -1,0 +1,248 @@
+[
+  {
+    "id": "space",
+    "engine": "OpenAI",
+    "name": "Space Explorer",
+    "mode": "github",
+    "repo": "Private demo",
+    "sha": "809fc159e9626f6995c6d6f53cc002177c9a7eee",
+    "status": "revived",
+    "result": {
+      "proposal": {
+        "line": "export const hit = (distance, radius) => distance <= radius;\n",
+        "diagnosis": "Changed '<' to '<=' to correctly count when distance equals radius as a hit.",
+        "provider": "OpenAI",
+        "model": "gpt-4.1-mini-2025-04-14",
+        "inputTokens": 132,
+        "outputTokens": 39
+      },
+      "total": 5,
+      "beforePassed": 4,
+      "afterPassed": 5,
+      "boundaryBefore": false,
+      "boundaryAfter": true,
+      "checks": [
+        {
+          "left": 10,
+          "right": 10,
+          "expected": true,
+          "before": false,
+          "after": true
+        },
+        {
+          "left": 0,
+          "right": 10,
+          "expected": true,
+          "before": true,
+          "after": true
+        },
+        {
+          "left": 9,
+          "right": 10,
+          "expected": true,
+          "before": true,
+          "after": true
+        },
+        {
+          "left": 11,
+          "right": 10,
+          "expected": false,
+          "before": false,
+          "after": false
+        },
+        {
+          "left": 21,
+          "right": 20,
+          "expected": false,
+          "before": false,
+          "after": false
+        }
+      ],
+      "diff": "diff --git a/fixtures/space.mjs b/fixtures/space.mjs\n--- a/fixtures/space.mjs\n+++ b/fixtures/space.mjs\n@@ -1 +1 @@\n-export const hit = (distance, radius) => distance < radius;\n+export const hit = (distance, radius) => distance <= radius;\n",
+      "steps": [
+        "Read fixtures/space.mjs through the GitHub connector on a Sprite.",
+        "Reproduced the boundary failure. 4/5 checks passed.",
+        "OpenAI \u00b7 Changed '<' to '<=' to correctly count when distance equals radius as a hit.",
+        "Replaced < with <= in a copy. 5/5 checks passed on replay."
+      ],
+      "draft": "Fix the boundary case in Space Explorer\n\nCount exact contact with the asteroid as a collision.\n\nChanged `<` to `<=` in `fixtures/space.mjs`.\n\nVerification on the same 5 cases improved from 4/5 to 5/5.",
+      "verifiedAt": "2026-12-26T15:21:09.849Z"
+    },
+    "days": 0,
+    "message": "Demo: fix collision tomorrow \u2014 count exact contact",
+    "baseline": {
+      "beforePassed": 4,
+      "total": 5,
+      "boundaryBefore": false
+    },
+    "lastCommit": "809fc159e9626f6995c6d6f53cc002177c9a7eee",
+    "independentJavaScript": {
+      "before": 4,
+      "after": 5
+    }
+  },
+  {
+    "id": "snow",
+    "engine": "OpenAI",
+    "name": "Snowfall",
+    "mode": "github",
+    "repo": "Private demo",
+    "sha": "809fc159e9626f6995c6d6f53cc002177c9a7eee",
+    "status": "revived",
+    "result": {
+      "proposal": {
+        "line": "export const snow = (temperature) => temperature <= 0;\n",
+        "diagnosis": "Changed < to <= to include zero, matching intent to make it snow at zero degrees.",
+        "provider": "OpenAI",
+        "model": "gpt-4.1-mini-2025-04-14",
+        "inputTokens": 129,
+        "outputTokens": 39
+      },
+      "total": 5,
+      "beforePassed": 4,
+      "afterPassed": 5,
+      "boundaryBefore": false,
+      "boundaryAfter": true,
+      "checks": [
+        {
+          "left": 0,
+          "right": 0,
+          "expected": true,
+          "before": false,
+          "after": true
+        },
+        {
+          "left": -1,
+          "right": 0,
+          "expected": true,
+          "before": true,
+          "after": true
+        },
+        {
+          "left": -12,
+          "right": 0,
+          "expected": true,
+          "before": true,
+          "after": true
+        },
+        {
+          "left": 0.1,
+          "right": 0,
+          "expected": false,
+          "before": false,
+          "after": false
+        },
+        {
+          "left": 12,
+          "right": 0,
+          "expected": false,
+          "before": false,
+          "after": false
+        }
+      ],
+      "diff": "diff --git a/fixtures/snow.mjs b/fixtures/snow.mjs\n--- a/fixtures/snow.mjs\n+++ b/fixtures/snow.mjs\n@@ -1 +1 @@\n-export const snow = (temperature) => temperature < 0;\n+export const snow = (temperature) => temperature <= 0;\n",
+      "steps": [
+        "Read fixtures/snow.mjs through the GitHub connector on a Sprite.",
+        "Reproduced the boundary failure. 4/5 checks passed.",
+        "OpenAI \u00b7 Changed < to <= to include zero, matching intent to make it snow at zero degrees.",
+        "Replaced < with <= in a copy. 5/5 checks passed on replay."
+      ],
+      "draft": "Fix the boundary case in Snowfall\n\nInclude the freezing point in the snowfall rule.\n\nChanged `<` to `<=` in `fixtures/snow.mjs`.\n\nVerification on the same 5 cases improved from 4/5 to 5/5.",
+      "verifiedAt": "2026-12-26T15:26:42.563Z"
+    },
+    "days": 0,
+    "message": "Demo: make it snow at zero",
+    "baseline": {
+      "beforePassed": 4,
+      "total": 5,
+      "boundaryBefore": false
+    },
+    "lastCommit": "0cf868c8b8d2007ceba3df5a850c4ff1c3a8c259",
+    "independentJavaScript": {
+      "before": 4,
+      "after": 5
+    }
+  },
+  {
+    "id": "gift",
+    "engine": "OpenAI",
+    "name": "Gift Express",
+    "mode": "github",
+    "repo": "Private demo",
+    "sha": "809fc159e9626f6995c6d6f53cc002177c9a7eee",
+    "status": "revived",
+    "result": {
+      "proposal": {
+        "line": "export const complete = (delivered, target) => delivered >= target;\n",
+        "diagnosis": "Changed '>' to '>=' to correctly mark completion when delivered equals target.",
+        "provider": "OpenAI",
+        "model": "gpt-4.1-mini-2025-04-14",
+        "inputTokens": 131,
+        "outputTokens": 38
+      },
+      "total": 5,
+      "beforePassed": 4,
+      "afterPassed": 5,
+      "boundaryBefore": false,
+      "boundaryAfter": true,
+      "checks": [
+        {
+          "left": 3,
+          "right": 3,
+          "expected": true,
+          "before": false,
+          "after": true
+        },
+        {
+          "left": 2,
+          "right": 3,
+          "expected": false,
+          "before": false,
+          "after": false
+        },
+        {
+          "left": 0,
+          "right": 3,
+          "expected": false,
+          "before": false,
+          "after": false
+        },
+        {
+          "left": 4,
+          "right": 3,
+          "expected": true,
+          "before": true,
+          "after": true
+        },
+        {
+          "left": 7,
+          "right": 5,
+          "expected": true,
+          "before": true,
+          "after": true
+        }
+      ],
+      "diff": "diff --git a/fixtures/gift.mjs b/fixtures/gift.mjs\n--- a/fixtures/gift.mjs\n+++ b/fixtures/gift.mjs\n@@ -1 +1 @@\n-export const complete = (delivered, target) => delivered > target;\n+export const complete = (delivered, target) => delivered >= target;\n",
+      "steps": [
+        "Read fixtures/gift.mjs through the GitHub connector on a Sprite.",
+        "Reproduced the boundary failure. 4/5 checks passed.",
+        "OpenAI \u00b7 Changed '>' to '>=' to correctly mark completion when delivered equals target.",
+        "Replaced > with >= in a copy. 5/5 checks passed on replay."
+      ],
+      "draft": "Fix the boundary case in Gift Express\n\nMark the route complete as soon as the delivery target is met.\n\nChanged `>` to `>=` in `fixtures/gift.mjs`.\n\nVerification on the same 5 cases improved from 4/5 to 5/5.",
+      "verifiedAt": "2026-12-26T15:26:45.569Z"
+    },
+    "days": 0,
+    "message": "Demo: deliver the very last gift",
+    "baseline": {
+      "beforePassed": 4,
+      "total": 5,
+      "boundaryBefore": false
+    },
+    "lastCommit": "8b24b6cab9ede2946143d78dd1b47adc9b082cab",
+    "independentJavaScript": {
+      "before": 4,
+      "after": 5
+    }
+  }
+]

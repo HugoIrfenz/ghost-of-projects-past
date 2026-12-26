@@ -1,0 +1,11 @@
+.state/
+node_modules/
+.env
+.env.*
+*.log
+*.pem
+*.key
+*.p12
+*.token
+.fly/
+.codex/
